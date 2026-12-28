@@ -667,6 +667,23 @@ local CHATBG_TOP_EXTEND   = 3  -- extends above frame top edge
 local CHATBG_RIGHT_EXTEND = 2  -- extends right past frame edge
 local CHATBG_BOTTOM_EXTEND = 6 -- extends below frame bottom edge
 
+-- Blizzard's own chat background is separate from the DragonUI backdrop.
+-- Some clients retain this texture even after ChatFrame:SetBackdrop(nil).
+local nativeChatBackgrounds = {}
+local function SetNativeChatBackground(cf, hidden)
+    local bg = _G[cf:GetName() .. "Background"]
+    if not bg or not bg.GetAlpha or not bg.SetAlpha then return end
+    if hidden then
+        if nativeChatBackgrounds[bg] == nil then
+            nativeChatBackgrounds[bg] = bg:GetAlpha()
+        end
+        bg:SetAlpha(0)
+    elseif nativeChatBackgrounds[bg] ~= nil then
+        bg:SetAlpha(nativeChatBackgrounds[bg])
+        nativeChatBackgrounds[bg] = nil
+    end
+end
+
 local function ApplyChatStyle()
     local config = GetModuleConfig()
     local style = (config and config.chatStyle) or "none"
@@ -678,6 +695,7 @@ local function ApplyChatStyle()
             -- Always clear cf's native Blizzard backdrop so our bgFrame
             -- (which sits behind cf at level-1) isn't obscured by it.
             cf:SetBackdrop(nil)
+            SetNativeChatBackground(cf, config and config.hideChatBackground)
 
             if not def then
                 if cf._dragonUIBgFrame then
@@ -1415,6 +1433,7 @@ local function RestoreChatModsSystem()
             if cf._dragonUIBgFrame then
                 cf._dragonUIBgFrame:Hide()
             end
+            SetNativeChatBackground(cf, false)
         end
         local eb = _G["ChatFrame" .. i .. "EditBox"]
         if eb then eb:SetBackdrop(nil) end
