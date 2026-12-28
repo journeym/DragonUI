@@ -670,7 +670,7 @@ local CHATBG_BOTTOM_EXTEND = 6 -- extends below frame bottom edge
 local function ApplyChatStyle()
     local config = GetModuleConfig()
     local style = (config and config.chatStyle) or "none"
-    local def = CHAT_STYLES[style]
+    local def = not (config and config.hideChatBackground) and CHAT_STYLES[style] or nil
 
     for i = 1, CHAT_FRAME_LIMIT do
         local cf = _G["ChatFrame" .. i]

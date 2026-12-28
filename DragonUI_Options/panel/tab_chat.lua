@@ -85,6 +85,15 @@ local function BuildChatTab(scroll)
     -- ====================================================================
     local appearanceSection = C:AddSection(scroll, LO["Appearance"])
 
+    C:AddToggle(appearanceSection, {
+        label = LO["Hide Chat Background"] or "Hide Chat Background",
+        desc = LO["Hide the chat panel background without changing the selected style."] or "Hide the chat panel background without changing the selected style.",
+        dbPath = "modules.chatmods.hideChatBackground",
+        callback = function()
+            if addon.ApplyChatStyle then addon.ApplyChatStyle() end
+        end,
+    })
+
     C:AddDropdown(appearanceSection, {
         label  = LO["Chat Style"],
         desc   = LO["Visual style for the chat frame background."],

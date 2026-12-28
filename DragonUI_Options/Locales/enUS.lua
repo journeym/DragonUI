@@ -1788,3 +1788,8 @@ L["Let the camera zoom out further than the game's own slider allows."] = true
 L["Camera Distance"] = true
 L["Error Messages"] = true
 L["The red errors in the middle of the screen. Yellow quest updates always show."] = true
+
+L["Hide Chat Background"] = true
+L["Hide the chat panel background without changing the selected style."] = true
+L["Hide Button Borders"] = true
+L["Hide action button frame borders without hiding ability icons."] = true

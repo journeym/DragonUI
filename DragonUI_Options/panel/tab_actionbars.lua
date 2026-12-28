@@ -212,6 +212,13 @@ local function BuildGeneralTab(scroll)
     })
 
     C:AddToggle(buttons, {
+        label = LO["Hide Button Borders"] or "Hide Button Borders",
+        desc = LO["Hide action button frame borders without hiding ability icons."] or "Hide action button frame borders without hiding ability icons.",
+        dbPath = "buttons.hide_button_borders",
+        callback = RefreshButtons,
+    })
+
+    C:AddToggle(buttons, {
         label = LO["Hide Button Backgrounds"],
         desc = LO["Hide the slot background of every action bar button, leaving only the frames."],
         dbPath = "buttons.hide_slot_backgrounds",

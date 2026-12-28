@@ -773,7 +773,7 @@ local function ReadFrameColor()
     local db = GetButtonsConfig()
     local c = db and db.border_color
     frameColor[1], frameColor[2], frameColor[3] = c and c[1] or 1, c and c[2] or 1, c and c[3] or 1
-    frameColor[4] = c and c[4] or 1
+    frameColor[4] = db and db.hide_button_borders and 0 or (c and c[4] or 1)
     frameIsPlain = frameColor[1] == 1 and frameColor[2] == 1 and frameColor[3] == 1 and frameColor[4] == 1
 end
 

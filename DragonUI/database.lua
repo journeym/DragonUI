@@ -520,6 +520,7 @@ local defaults = {
         buttons = {
             only_actionbackground = true,
             hide_main_bar_background = false,
+            hide_button_borders = false, -- Hide action button frame art without hiding icons
             hide_slot_backgrounds = false, -- Every button shows only its frame, whatever only_actionbackground says
             tooltips = "always", -- "always", "combat" (hidden in combat) or "never"
             count = {
@@ -1320,6 +1321,7 @@ local defaults = {
                 classColorNames = false, -- Class-color player names in every chat type and channel
                 editbox = "bottom", -- Editbox position: "top", "bottom", or "middle"
                 tabIdleAlpha = 0, -- Tab opacity when not hovered (0 = hidden, 1 = fully visible)
+                hideChatBackground = false, -- Hide chat backdrop while retaining the selected style
                 chatStyle = "none", -- Chat frame background style: "none", "dark", "dragon", "midnight"
                 chatBgIdleAlpha = 0, -- Chat style background opacity when idle/mouse away (0 = hidden, 1 = always visible)
                 editboxIdleAlpha = 0, -- Editbox minimum opacity when idle (0 = fades with tabs, 1 = always visible)

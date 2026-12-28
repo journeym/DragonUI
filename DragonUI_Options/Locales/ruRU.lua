@@ -1800,3 +1800,8 @@ L["Farm Mode"] = "Режим фарма"
 L["Extra scale"] = "Дополнительный масштаб"
 L["Bigger minimap with the surrounding clutter hidden."] = "Увеличенная миникарта без окружающих элементов."
 L["Extra scale applied on top of the minimap scale."] = "Дополнительный масштаб поверх масштаба миникарты."
+
+L["Hide Chat Background"] = "Скрыть фон чата"
+L["Hide the chat panel background without changing the selected style."] = "Скрыть фон панелей чата, сохранив выбранный стиль."
+L["Hide Button Borders"] = "Скрыть рамки кнопок"
+L["Hide action button frame borders without hiding ability icons."] = "Скрыть рамки кнопок панелей действий, не скрывая иконки."
